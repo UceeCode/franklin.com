@@ -7,8 +7,9 @@ import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { WalkChapter } from "@/data/portfolio";
 import { cx } from "@/lib/cx";
+import { IPhoneFrame } from "@/components/ui/IPhoneFrame";
 
-const SCREEN_HEIGHT = 1298; // a 600px-wide image at the phone's 390:844 ratio
+const SCREEN_HEIGHT = 1298; // a 600px-wide image at the 390:844 screen ratio (below the status bar)
 const STEP_MS = 3400;
 const TALL_STEP_MS = 7000;
 
@@ -102,47 +103,47 @@ export function ProductWalkthrough({ chapters, header, footer }: { chapters: Wal
         onBlur={() => setHovered(false)}
       >
         {/* Phone */}
-        <div className="relative w-[248px] shrink-0 rounded-[2.6rem] bg-[#050e18] p-[9px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)] ring-1 ring-white/10 sm:w-[268px]">
-          <div className="relative aspect-[390/844] overflow-hidden rounded-[2.05rem] bg-white">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={key}
-                className="absolute inset-0"
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Image
-                  src={step.src}
-                  alt={`GlamHub ${chapter.name.toLowerCase()}: ${step.title}. ${step.caption}`}
-                  width={600}
-                  height={step.height}
-                  sizes="270px"
-                  className="block h-auto w-full"
-                  style={
-                    step.tall && !reduce
-                      ? ({
-                          "--scroll-to": `-${((1 - SCREEN_HEIGHT / step.height) * 100).toFixed(2)}%`,
-                          animation: `walk-scroll ${duration}ms ease-in-out forwards`,
-                          ...playState,
-                        } as React.CSSProperties)
-                      : undefined
-                  }
+        <div className="relative [--pw:236px] sm:[--pw:252px]">
+          <IPhoneFrame>
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={key}
+                  className="absolute inset-0"
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Image
+                    src={step.src}
+                    alt={`GlamHub ${chapter.name.toLowerCase()}: ${step.title}. ${step.caption}`}
+                    width={600}
+                    height={step.height}
+                    sizes="270px"
+                    className="block h-auto w-full"
+                    style={
+                      step.tall && !reduce
+                        ? ({
+                            "--scroll-to": `-${((1 - SCREEN_HEIGHT / step.height) * 100).toFixed(2)}%`,
+                            animation: `walk-scroll ${duration}ms ease-in-out forwards`,
+                            ...playState,
+                          } as React.CSSProperties)
+                        : undefined
+                    }
+                  />
+                </motion.div>
+              </AnimatePresence>
+              {/* step timer: when the progress animation ends, move on */}
+              {!reduce ? (
+                <span
+                  key={`t-${key}`}
+                  aria-hidden
+                  className="pointer-events-none absolute h-px w-px opacity-0"
+                  style={{ animation: `walk-progress ${duration}ms linear forwards`, ...playState }}
+                  onAnimationEnd={() => advance(1)}
                 />
-              </motion.div>
-            </AnimatePresence>
-            {/* step timer: when the progress animation ends, move on */}
-            {!reduce ? (
-              <span
-                key={`t-${key}`}
-                aria-hidden
-                className="pointer-events-none absolute h-px w-px opacity-0"
-                style={{ animation: `walk-progress ${duration}ms linear forwards`, ...playState }}
-                onAnimationEnd={() => advance(1)}
-              />
-            ) : null}
-          </div>
+              ) : null}
+          </IPhoneFrame>
           {/* warm the next screen */}
           <Image src={next.src} alt="" width={600} height={next.height} sizes="270px" loading="eager" className="pointer-events-none absolute h-px w-px opacity-0" aria-hidden />
         </div>
