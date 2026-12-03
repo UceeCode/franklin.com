@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Franklin Nkwocha — Portfolio
 
-## Getting Started
+A one-page portfolio built with Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion and Lucide icons. No backend, database or environment variables. It deploys to Vercel as a fully static site.
 
-First, run the development server:
+## Run it locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint       # ESLint
+npm run build      # production build
+npm start          # serve the production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Edit the content
 
-## Learn More
+All text lives in **`src/data/portfolio.ts`**. The components only read from it.
 
-To learn more about Next.js, take a look at the following resources:
+| What | Where in `portfolio.ts` |
+| --- | --- |
+| Your domain (used for SEO, sitemap, Open Graph) | `SITE_URL` |
+| Name, email, LinkedIn, GitHub | `profile` |
+| Headline, description and resume per view | `roles` |
+| Impact numbers | `impact` |
+| Projects (summary, highlights, stack, GitHub link) | `projects` |
+| Project order for each view | `projectOrder` |
+| Skills and their order for each view | `skillGroups`, `skillGroupOrder` |
+| Experience, education, certifications | `experience`, `education`, `certifications` |
+| The interactive diagram in the hero | `heroFlows` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A skill becomes clickable (and filters the Work section) automatically when it appears in some project's `stack`. Spell it the same way in both places.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Add your resumes
 
-## Deploy on Vercel
+Put the two PDFs in `public/resumes/` with these exact names:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `public/resumes/Franklin_Nkwocha_Software_Engineer_Resume.pdf`
+- `public/resumes/Franklin_Nkwocha_AI_Engineer_Resume.pdf`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Until they are there, the resume links return a 404.
+
+## Software and AI views
+
+The page has two views that change the headline, description, hero diagram, project order, skill order and the resume the hero button downloads.
+
+- `https://your-domain/?view=software` opens the Software Engineer view (the default).
+- `https://your-domain/?view=ai` opens the AI Engineer view.
+
+Send the matching link with each application. A `?view=` in the URL always wins. Without one, the site remembers the visitor's last choice in localStorage.
+
+## Deploy to Vercel
+
+1. Push this folder to a GitHub repository.
+2. In Vercel, choose **Add New → Project** and import the repository. The defaults (framework: Next.js, `npm run build`) are correct and no environment variables are needed.
+3. After adding your custom domain, set `SITE_URL` in `src/data/portfolio.ts` to it and redeploy.
+
+Or from the command line: `npx vercel` (preview) and `npx vercel --prod`.
+
+## 3D
+
+The site doesn't use Three.js and needs no extra dependencies. The hero uses an interactive diagram of real systems from the project list instead (built with HTML, CSS and Framer Motion). It says more about the work than a generic 3D scene would, and keeps the page light on mobile.
+
+## Structure
+
+```
+src/
+  app/                 layout, page, metadata, OG image, icon, robots, sitemap
+  components/
+    Nav.tsx            sticky nav, scroll-spy, mobile menu, scroll progress
+    PortfolioProvider  shared state: view, skill filter, open project
+    sections/          Hero, Impact, Work, Skills, Experience, Contact
+    ui/                Button, ProjectModal, Reveal, TimelineRail, CopyEmail, icons
+  data/portfolio.ts    all content
+  lib/                 view (URL + localStorage) store, class helper
+public/resumes/        your PDFs
+```
