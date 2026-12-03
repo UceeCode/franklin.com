@@ -3,8 +3,18 @@
  * Change text here; the components read from it.
  */
 
-/** Used for metadataBase, sitemap, robots and JSON-LD. Change to your real domain. */
-export const SITE_URL = "https://franklinnkwocha.com";
+/**
+ * Your custom domain, e.g. "https://franklinnkwocha.com". Leave empty to use the Vercel address.
+ * Used for metadataBase, sitemap, robots and JSON-LD.
+ */
+const CUSTOM_DOMAIN = "";
+
+// VERCEL_PROJECT_PRODUCTION_URL is set automatically by Vercel at build time (no setup needed).
+export const SITE_URL =
+  CUSTOM_DOMAIN ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export type Role = "software" | "ai";
 export type Category = "Backend" | "AI" | "Full-stack";

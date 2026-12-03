@@ -25,7 +25,7 @@ All text lives in **`src/data/portfolio.ts`**. The components only read from it.
 
 | What | Where in `portfolio.ts` |
 | --- | --- |
-| Your domain (used for SEO, sitemap, Open Graph) | `SITE_URL` |
+| Your custom domain (used for SEO, sitemap, Open Graph) | `CUSTOM_DOMAIN` (empty = the Vercel address) |
 | Name, email, LinkedIn, GitHub | `profile` |
 | Headline, description and resume per view | `roles` |
 | Impact numbers | `impact` |
@@ -59,7 +59,7 @@ Send the matching link with each application. A `?view=` in the URL always wins.
 
 1. Push this folder to a GitHub repository.
 2. In Vercel, choose **Add New → Project** and import the repository. The defaults (framework: Next.js, `npm run build`) are correct and no environment variables are needed.
-3. After adding your custom domain, set `SITE_URL` in `src/data/portfolio.ts` to it and redeploy.
+3. After adding a custom domain in Vercel, set `CUSTOM_DOMAIN` in `src/data/portfolio.ts` to it and redeploy. Until then the site uses its Vercel address automatically.
 
 Or from the command line: `npx vercel` (preview) and `npx vercel --prod`.
 
