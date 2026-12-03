@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lexend, Syne } from "next/font/google";
 import { SITE_URL, profile } from "@/data/portfolio";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const display = Syne({
@@ -41,12 +42,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f33",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b1f33" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} antialiased`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

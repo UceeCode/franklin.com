@@ -20,7 +20,7 @@ export function Hero() {
       {/* Fine engineering grid: quiet texture, fades out toward the bottom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,rgba(220,232,245,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(220,232,245,0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,color-mix(in_srgb,var(--color-ice)_7%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-ice)_7%,transparent)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
       />
       <div className="relative mx-auto grid max-w-6xl gap-14 px-5 pb-20 pt-14 md:px-8 md:pb-28 md:pt-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
@@ -270,12 +270,12 @@ function FlowNode({
       <motion.span
         aria-hidden
         className="relative mt-1 size-4 shrink-0 rounded-full border-2"
-        initial={{ borderColor: "rgba(220,232,245,0.25)", backgroundColor: "rgba(11,31,51,1)" }}
+        initial={{ borderColor: "color-mix(in srgb, var(--color-ice) 25%, transparent)", backgroundColor: "var(--color-navy-deep)" }}
         animate={
           visited
             ? {
-                borderColor: warn ? "#f2b84b" : "#dce8f5",
-                backgroundColor: warn ? "rgba(11,31,51,1)" : "#dce8f5",
+                borderColor: warn ? "var(--color-amber)" : "var(--color-ice)",
+                backgroundColor: warn ? "var(--color-navy-deep)" : "var(--color-ice)",
               }
             : {}
         }

@@ -346,62 +346,110 @@ export const skillProjectCount = (skill: string) => projects.filter((p) => p.sta
 
 /**
  * GlamHub founder section.
- * Status was checked against the GlamHub codebase and the live site (December 2026):
- * - "live": visible on glamhub.cc
- * - "built": in the codebase, going through final launch testing
- * - "planned": not built yet
- * Update the statuses as features ship.
+ * Feature status: "live" is on glamhub.cc, "planned" is not built yet.
+ * Walkthrough screens are real GlamHub app screens with sample data (public/glamhub/walkthrough).
  */
-export type FeatureStatus = "live" | "built" | "planned";
+export type FeatureStatus = "live" | "planned";
 export type GlamFeature = { text: string; status: FeatureStatus };
 export type GlamFeatureGroup = { name: string; features: GlamFeature[] };
-export type StackLayer = { name: string; items: { name: string; note?: string }[] };
+
+/** `tall` screens scroll inside the phone while the step plays. */
+export type WalkStep = { src: string; height: number; title: string; caption: string; tall?: boolean };
+export type WalkChapter = { id: string; name: string; summary: string; steps: WalkStep[] };
+
+export type ArchNodeId = "customer" | "business" | "admin" | "api" | "data" | "jobs" | "integrations";
+export type ArchNode = {
+  id: ArchNodeId;
+  name: string;
+  host: string;
+  tech: string[];
+  built: string[];
+};
+export type TraceStep = { node: ArchNodeId; text: string };
+
+const shot = (name: string) => `/glamhub/walkthrough/${name}.jpg`;
 
 export const glamhub = {
   eyebrow: "FOUNDER / PRODUCT BUILDER",
   heading: "Building GlamHub",
-  intro: [
+  intro:
     "GlamHub is a grooming marketplace I'm building to make it easier for people to discover grooming professionals, explore their services and book appointments.",
-    "I'm responsible for turning the product idea into a working platform, making the technical decisions and building both the customer-facing experience and the backend infrastructure.",
-  ],
   url: "https://glamhub.cc",
   urlLabel: "glamhub.cc",
-  status:
-    "Live in Lagos. The core loop (sign up, browse, book, pay, review) is built, and I'm working through final launch testing.",
-  screenshots: [
+
+  walkthrough: [
     {
-      key: "desktop",
-      label: "Desktop",
-      src: "/glamhub/glamhub-desktop.jpg",
-      width: 2160,
-      height: 1080,
-      alt: "GlamHub home page on desktop: a headline about finding and booking barbers, salons, spas and skin care in Lagos, with phone mockups of the app.",
+      id: "discover",
+      name: "Discover",
+      summary: "Find a business and a service",
+      steps: [
+        { src: shot("home"), height: 2769, tall: true, title: "Home", caption: "Search, categories and top-rated businesses." },
+        { src: shot("search"), height: 1298, title: "Search services", caption: "Find a service by name across every business." },
+        { src: shot("business"), height: 2769, tall: true, title: "Business page", caption: "Services, prices, staff, reviews and opening hours in one place." },
+      ],
     },
     {
-      key: "mobile",
-      label: "Mobile",
-      src: "/glamhub/glamhub-mobile.jpg",
-      width: 780,
-      height: 1000,
-      alt: "GlamHub home page on a phone, with the headline and a Get Started Free button.",
+      id: "book",
+      name: "Book",
+      summary: "Service, professional, time",
+      steps: [
+        { src: shot("book-type"), height: 1298, title: "Shop or home", caption: "Visit the shop, or have the professional come to you." },
+        { src: shot("book-staff"), height: 1298, title: "Choose a professional", caption: "Pick a specialist, or let the shop assign anyone." },
+        { src: shot("book-time"), height: 1298, title: "Pick a free time", caption: "Only free slots can be chosen, so two people can't book the same one." },
+        { src: shot("book-sent"), height: 1298, title: "Request sent", caption: "The slot is held while the business accepts or declines." },
+      ],
     },
-  ],
+    {
+      id: "pay",
+      name: "Pay and review",
+      summary: "After the appointment",
+      steps: [
+        { src: shot("pay-completed"), height: 1298, title: "Service completed", caption: "Once the business marks it done, the customer is asked to pay." },
+        { src: shot("pay-method"), height: 1298, title: "Choose how to pay", caption: "Bank transfer or cash." },
+        { src: shot("pay-transfer"), height: 1298, title: "Transfer", caption: "Account details, then one tap to confirm the payment was sent." },
+        { src: shot("pay-rate"), height: 1298, title: "Rate the visit", caption: "A quick review once the business confirms payment." },
+      ],
+    },
+    {
+      id: "ai",
+      name: "AI assistant",
+      summary: "Book by describing what you want",
+      steps: [
+        { src: shot("ai-open"), height: 1298, title: "Ask in plain words", caption: "Glamhub Boy Boy opens from any screen." },
+        { src: shot("ai-mid"), height: 1298, title: "It searches for you", caption: "It looks up matching services and free times." },
+        { src: shot("ai-answer"), height: 1298, title: "Options to book", caption: "It suggests options and sets up the booking for the customer to confirm." },
+      ],
+    },
+    {
+      id: "business",
+      name: "Run the business",
+      summary: "The business dashboard",
+      steps: [
+        { src: shot("b-dashboard"), height: 2769, tall: true, title: "Dashboard", caption: "Today's bookings, revenue, a 7-day trend and recent reviews." },
+        { src: shot("b-bookings"), height: 1298, title: "Bookings", caption: "Accept or decline requests. Declining asks for a reason." },
+        { src: shot("b-services"), height: 1298, title: "Services", caption: "Price, duration, and whether it's offered at the shop or at home." },
+        { src: shot("b-staff"), height: 1298, title: "Staff", caption: "The team customers can choose from." },
+        { src: shot("b-reviews"), height: 1298, title: "Reviews", caption: "What customers are saying." },
+      ],
+    },
+  ] satisfies WalkChapter[],
+
   featureGroups: [
     {
       name: "Customer discovery",
       features: [
         { text: "Browse grooming businesses by service category", status: "live" },
         { text: "Business profiles with services, prices and reviews", status: "live" },
-        { text: "Search by Lagos area, and save services for later", status: "built" },
+        { text: "Search by Lagos area, and save services for later", status: "live" },
       ],
     },
     {
       name: "Booking experience",
       features: [
-        { text: "Step-by-step booking: service, staff, time slot and address", status: "built" },
-        { text: "Per-slot booking lock to prevent double booking", status: "built" },
-        { text: "Pay by cash or bank transfer, then rate and review", status: "built" },
-        { text: "AI assistant that helps customers find and book services", status: "built" },
+        { text: "Step-by-step booking: service, staff, time slot and address", status: "live" },
+        { text: "Per-slot booking lock to prevent double booking", status: "live" },
+        { text: "Pay by cash or bank transfer, then rate and review", status: "live" },
+        { text: "AI assistant that helps customers find and book services", status: "live" },
         { text: "Card payments through Paystack", status: "planned" },
         { text: "Rescheduling (customers cancel and rebook for now)", status: "planned" },
       ],
@@ -409,72 +457,83 @@ export const glamhub = {
     {
       name: "Business platform",
       features: [
-        { text: "Business onboarding with map-based address picking and admin approval", status: "built" },
-        { text: "Dashboard with bookings, services, staff, reviews and charts", status: "built" },
-        { text: "Monthly commission billing and invoices", status: "built" },
-        { text: "Admin console for approvals, support requests and revenue", status: "built" },
+        { text: "Business onboarding with map-based address picking and admin approval", status: "live" },
+        { text: "Dashboard with bookings, services, staff, reviews and charts", status: "live" },
+        { text: "Monthly commission billing and invoices", status: "live" },
+        { text: "Admin console for approvals, support requests and revenue", status: "live" },
       ],
     },
   ] satisfies GlamFeatureGroup[],
-  ownership: [
-    "Designed the frontend and backend architecture",
-    "Built the REST APIs in Express and TypeScript",
-    "Designed the database models and relationships in PostgreSQL",
-    "Built area-based discovery and map address picking",
-    "Integrated Cloudinary, Resend email, Google sign-in and web push",
-    "Added a Redis job queue and cache, and real-time updates over WebSockets",
-    "Built responsive customer, business and admin interfaces",
-    "Set up automated tests and CI that type-check, lint and test every push",
-  ],
-  /** How a request moves through the system (shown when the visitor expands the architecture). */
-  flow: [
-    { from: "Customer, business and admin apps", via: "Next.js on Vercel" },
-    { from: "REST API and WebSocket updates", via: "Express on Render" },
-    { from: "Data, catalogue cache and auth checks", via: "Supabase PostgreSQL and Redis" },
-    { from: "Emails, push and images", via: "BullMQ jobs, Resend, Web Push, Cloudinary" },
-  ],
-  stack: [
-    {
-      name: "Frontend",
-      items: [
-        { name: "Next.js" },
-        { name: "React" },
-        { name: "TypeScript" },
-        { name: "Tailwind CSS" },
-        { name: "Framer Motion" },
-        { name: "Recharts" },
-        { name: "Leaflet", note: "with OpenStreetMap" },
-      ],
-    },
-    {
-      name: "Backend",
-      items: [
-        { name: "Node.js" },
-        { name: "Express.js" },
-        { name: "TypeScript" },
-        { name: "Zod" },
-        { name: "BullMQ", note: "job queue" },
-        { name: "WebSockets" },
-      ],
-    },
-    {
-      name: "Data and infrastructure",
-      items: [
-        { name: "Supabase PostgreSQL" },
-        { name: "Redis", note: "queue and cache" },
-        { name: "Vercel", note: "frontend" },
-        { name: "Render", note: "backend, Docker" },
-      ],
-    },
-    {
-      name: "Integrations",
-      items: [
-        { name: "Cloudinary" },
-        { name: "Resend" },
-        { name: "Google sign-in" },
-        { name: "Web Push" },
-        { name: "Paystack", note: "in code, not switched on" },
-      ],
-    },
-  ] satisfies StackLayer[],
+
+  /** The architecture explorer. Every connection was checked in the GlamHub code. */
+  architecture: {
+    nodes: [
+      {
+        id: "customer",
+        name: "Customer app",
+        host: "Next.js on Vercel",
+        tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        built: ["Discovery, booking, payment and review flows", "Responsive layouts that install to the home screen", "First-run tours for new customers"],
+      },
+      {
+        id: "business",
+        name: "Business dashboard",
+        host: "Next.js on Vercel",
+        tech: ["Next.js", "Recharts", "Leaflet (with OpenStreetMap)"],
+        built: ["Four-step onboarding with map-based address picking", "Bookings, services, staff, reviews and billing screens", "Charts for bookings and revenue"],
+      },
+      {
+        id: "admin",
+        name: "Admin console",
+        host: "Next.js on Vercel",
+        tech: ["Next.js", "Recharts"],
+        built: ["Business approvals and account management", "Support inbox, revenue and marketing emails"],
+      },
+      {
+        id: "api",
+        name: "Express API",
+        host: "Node.js on Render (Docker)",
+        tech: ["Node.js", "Express.js", "TypeScript", "Zod", "WebSockets"],
+        built: [
+          "Designed the frontend and backend architecture",
+          "REST APIs with Zod validation on every request",
+          "Real-time updates to open screens over WebSockets",
+          "Email verification and Google sign-in",
+        ],
+      },
+      {
+        id: "data",
+        name: "Data",
+        host: "Supabase and Redis",
+        tech: ["Supabase PostgreSQL", "Redis"],
+        built: [
+          "Designed the database models and relationships",
+          "A unique constraint on staff and time slot that stops double booking",
+          "Redis cache for catalogue reads and auth checks",
+        ],
+      },
+      {
+        id: "jobs",
+        name: "Jobs and notifications",
+        host: "BullMQ on Redis",
+        tech: ["BullMQ", "Resend", "Web Push"],
+        built: ["A job queue for emails and push notifications, with retries", "Priorities so sign-in emails go first and promotions go last"],
+      },
+      {
+        id: "integrations",
+        name: "Integrations",
+        host: "Third-party APIs",
+        tech: ["Cloudinary", "Google sign-in", "LLM API (OpenAI-compatible)", "Paystack (in code, not switched on)"],
+        built: ["Image uploads to Cloudinary", "AI assistant with LLM tool calling"],
+      },
+    ] satisfies ArchNode[],
+    trace: [
+      { node: "customer", text: "A customer picks a free time and confirms the booking." },
+      { node: "api", text: "The API validates the request and checks the session, cached in Redis." },
+      { node: "data", text: "PostgreSQL saves it. A unique constraint on staff and time blocks a double booking." },
+      { node: "jobs", text: "An email and a push notification are queued and sent, with retries." },
+      { node: "business", text: "The business dashboard updates over WebSockets, without a reload." },
+    ] satisfies TraceStep[],
+    footnote: "Across the stack: automated tests, and CI that type-checks, lints and tests every push.",
+  },
 };

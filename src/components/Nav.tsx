@@ -5,11 +5,12 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { cx } from "@/lib/cx";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const links = [
   { id: "impact", label: "Impact" },
   { id: "work", label: "Work" },
-  { id: "glamhub", label: "GlamHub" },
+  { id: "glamhub", label: "Startup" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
@@ -60,6 +61,7 @@ export function Nav() {
           {profile.name}
         </a>
 
+        <div className="flex items-center gap-1 md:gap-3">
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((link) => {
             const isActive = active === link.id;
@@ -87,7 +89,8 @@ export function Nav() {
           })}
         </ul>
 
-        <button
+          <ThemeToggle />
+          <button
           type="button"
           className="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-ice hover:text-white md:hidden"
           aria-expanded={open}
@@ -97,6 +100,7 @@ export function Nav() {
         >
           {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         </button>
+        </div>
       </nav>
 
       <AnimatePresence>

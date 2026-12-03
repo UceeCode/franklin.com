@@ -79,7 +79,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="bg-navy-deep text-ice-dim">
+    <footer className="on-dark bg-navy-deep text-ice-dim">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <p className="border-t border-line-dark py-6 text-sm">© 2026 {profile.name}</p>
       </div>

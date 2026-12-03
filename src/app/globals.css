@@ -57,3 +57,41 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* GlamHub walkthrough: step progress and tall-screen scrolling (paused via animation-play-state) */
+@keyframes walk-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes walk-scroll {
+  0%, 14% { transform: translateY(0); }
+  86%, 100% { transform: translateY(var(--scroll-to)); }
+}
+/* Architecture explorer: dashes flowing along active connections */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+/*
+ * Light theme. The default (dark) look is unchanged. In light mode the navy sections
+ * (marked .on-dark) swap their palette, so every component inside them follows automatically.
+ */
+[data-theme="light"] .on-dark {
+  --color-navy-deep: #eef3f9;
+  --color-navy: #ffffff;
+  --color-navy-2: #dce8f5;
+  --color-ice: #102a43;
+  --color-ice-dim: #52637a;
+  --color-line-dark: #dbe3ec;
+  --color-white: #17212f;
+  --color-amber: #a86b00;
+}
+[data-theme="light"] .on-dark.border-b,
+[data-theme="light"] header.on-dark {
+  box-shadow: 0 1px 0 #e2e8f0;
+}
+
+.theme-switching,
+.theme-switching * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
