@@ -9,6 +9,7 @@ import { cx } from "@/lib/cx";
 const links = [
   { id: "impact", label: "Impact" },
   { id: "work", label: "Work" },
+  { id: "glamhub", label: "GlamHub" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },

@@ -343,3 +343,138 @@ export const heroFlows: Record<Role, Flow> = {
 
 /** How many projects use each skill (for the counts on skill chips). */
 export const skillProjectCount = (skill: string) => projects.filter((p) => p.stack.includes(skill)).length;
+
+/**
+ * GlamHub founder section.
+ * Status was checked against the GlamHub codebase and the live site (December 2026):
+ * - "live": visible on glamhub.cc
+ * - "built": in the codebase, going through final launch testing
+ * - "planned": not built yet
+ * Update the statuses as features ship.
+ */
+export type FeatureStatus = "live" | "built" | "planned";
+export type GlamFeature = { text: string; status: FeatureStatus };
+export type GlamFeatureGroup = { name: string; features: GlamFeature[] };
+export type StackLayer = { name: string; items: { name: string; note?: string }[] };
+
+export const glamhub = {
+  eyebrow: "FOUNDER / PRODUCT BUILDER",
+  heading: "Building GlamHub",
+  intro: [
+    "GlamHub is a grooming marketplace I'm building to make it easier for people to discover grooming professionals, explore their services and book appointments.",
+    "I'm responsible for turning the product idea into a working platform, making the technical decisions and building both the customer-facing experience and the backend infrastructure.",
+  ],
+  url: "https://glamhub.cc",
+  urlLabel: "glamhub.cc",
+  status:
+    "Live in Lagos. The core loop (sign up, browse, book, pay, review) is built, and I'm working through final launch testing.",
+  screenshots: [
+    {
+      key: "desktop",
+      label: "Desktop",
+      src: "/glamhub/glamhub-desktop.jpg",
+      width: 2160,
+      height: 1080,
+      alt: "GlamHub home page on desktop: a headline about finding and booking barbers, salons, spas and skin care in Lagos, with phone mockups of the app.",
+    },
+    {
+      key: "mobile",
+      label: "Mobile",
+      src: "/glamhub/glamhub-mobile.jpg",
+      width: 780,
+      height: 1000,
+      alt: "GlamHub home page on a phone, with the headline and a Get Started Free button.",
+    },
+  ],
+  featureGroups: [
+    {
+      name: "Customer discovery",
+      features: [
+        { text: "Browse grooming businesses by service category", status: "live" },
+        { text: "Business profiles with services, prices and reviews", status: "live" },
+        { text: "Search by Lagos area, and save services for later", status: "built" },
+      ],
+    },
+    {
+      name: "Booking experience",
+      features: [
+        { text: "Step-by-step booking: service, staff, time slot and address", status: "built" },
+        { text: "Per-slot booking lock to prevent double booking", status: "built" },
+        { text: "Pay by cash or bank transfer, then rate and review", status: "built" },
+        { text: "AI assistant that helps customers find and book services", status: "built" },
+        { text: "Card payments through Paystack", status: "planned" },
+        { text: "Rescheduling (customers cancel and rebook for now)", status: "planned" },
+      ],
+    },
+    {
+      name: "Business platform",
+      features: [
+        { text: "Business onboarding with map-based address picking and admin approval", status: "built" },
+        { text: "Dashboard with bookings, services, staff, reviews and charts", status: "built" },
+        { text: "Monthly commission billing and invoices", status: "built" },
+        { text: "Admin console for approvals, support requests and revenue", status: "built" },
+      ],
+    },
+  ] satisfies GlamFeatureGroup[],
+  ownership: [
+    "Designed the frontend and backend architecture",
+    "Built the REST APIs in Express and TypeScript",
+    "Designed the database models and relationships in PostgreSQL",
+    "Built area-based discovery and map address picking",
+    "Integrated Cloudinary, Resend email, Google sign-in and web push",
+    "Added a Redis job queue and cache, and real-time updates over WebSockets",
+    "Built responsive customer, business and admin interfaces",
+    "Set up automated tests and CI that type-check, lint and test every push",
+  ],
+  /** How a request moves through the system (shown when the visitor expands the architecture). */
+  flow: [
+    { from: "Customer, business and admin apps", via: "Next.js on Vercel" },
+    { from: "REST API and WebSocket updates", via: "Express on Render" },
+    { from: "Data, catalogue cache and auth checks", via: "Supabase PostgreSQL and Redis" },
+    { from: "Emails, push and images", via: "BullMQ jobs, Resend, Web Push, Cloudinary" },
+  ],
+  stack: [
+    {
+      name: "Frontend",
+      items: [
+        { name: "Next.js" },
+        { name: "React" },
+        { name: "TypeScript" },
+        { name: "Tailwind CSS" },
+        { name: "Framer Motion" },
+        { name: "Recharts" },
+        { name: "Leaflet", note: "with OpenStreetMap" },
+      ],
+    },
+    {
+      name: "Backend",
+      items: [
+        { name: "Node.js" },
+        { name: "Express.js" },
+        { name: "TypeScript" },
+        { name: "Zod" },
+        { name: "BullMQ", note: "job queue" },
+        { name: "WebSockets" },
+      ],
+    },
+    {
+      name: "Data and infrastructure",
+      items: [
+        { name: "Supabase PostgreSQL" },
+        { name: "Redis", note: "queue and cache" },
+        { name: "Vercel", note: "frontend" },
+        { name: "Render", note: "backend, Docker" },
+      ],
+    },
+    {
+      name: "Integrations",
+      items: [
+        { name: "Cloudinary" },
+        { name: "Resend" },
+        { name: "Google sign-in" },
+        { name: "Web Push" },
+        { name: "Paystack", note: "in code, not switched on" },
+      ],
+    },
+  ] satisfies StackLayer[],
+};

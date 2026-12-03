@@ -2,6 +2,7 @@ import { Nav } from "@/components/Nav";
 import { PortfolioProvider } from "@/components/PortfolioProvider";
 import { Contact, Footer } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
+import { GlamHub } from "@/components/sections/GlamHub";
 import { Hero } from "@/components/sections/Hero";
 import { Impact } from "@/components/sections/Impact";
 import { Skills } from "@/components/sections/Skills";
@@ -39,6 +40,7 @@ export default function Home() {
         <Hero />
         <Impact />
         <Work />
+        <GlamHub />
         <Skills />
         <Experience />
         <Contact />
